@@ -6,10 +6,10 @@
 <body>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>
-        <span class="logo" aria-hidden="true"></span>
-        <span>SlowQC</span>
-      </a>
+      <div class="brand">
+        <button class="logo" type="button" aria-label="Switch between light and dark mode" title="Light / dark"></button>
+        <a class="brand-name" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>SlowQC</a>
+      </div>
       <nav>
         {{ range site.Menus.main }}
           <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
@@ -52,8 +52,16 @@
         try { localStorage.setItem(stripesKey, pause ? "1" : "0"); } catch {}
       }));
 
-    /* On the home page, the logo/name scrolls back to the top instead of reloading. */
-    document.querySelector(".brand[aria-current]")?.addEventListener("click", e => {
+    /* The header snail switches light/dark mode; the choice is remembered across pages and visits. */
+    document.querySelector(".logo").addEventListener("click", () => {
+      const root = document.documentElement;
+      const dark = (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("slowqc-theme", root.dataset.theme); } catch {}
+    });
+
+    /* On the home page, the name scrolls back to the top instead of reloading. */
+    document.querySelector(".brand-name[aria-current]")?.addEventListener("click", e => {
       e.preventDefault();
       scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
