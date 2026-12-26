@@ -17,7 +17,7 @@ Unlike the original AlphaGenome model, which predicted outputs across many tissu
 
 In eukaryotic genes, protein-coding segments (exons) are separated by non-coding sequences (introns). During RNA splicing, introns are removed from the initial RNA transcript (pre-mRNA) and exons are joined together. Through alternative splicing, specific exons may be included or skipped, allowing a single gene to produce multiple protein isoforms.
 
-**CD45** (encoded by *PTPRC* in humans and *Ptprc* in mice) is a transmembrane protein tyrosine phosphatase expressed on the surface of white blood cells, where it regulates antigen-receptor signaling. Near the 5' end of the gene, three variable exons (exons 4, 5 and 6, commonly called exons A, B and C) undergo cell-type- and state-dependent alternative splicing. In mouse immune cells, B cells include all three exons at high levels (producing the full-length CD45RABC isoform), T cells predominantly skip exons A and C while retaining intermediate levels of exon B (producing primarily the CD45RB isoform), and macrophages exclude exons A, B and C almost completely (producing the shorter CD45RO isoform).
+**CD45** (encoded by the gene *PTPRC* in humans and *Ptprc* in mice) is a transmembrane protein tyrosine phosphatase expressed on the surface of white blood cells, where it regulates antigen-receptor signaling. Near the 5' end of the gene, three variable exons (exons 4, 5 and 6, commonly called exons A, B and C) undergo cell-type- and state-dependent alternative splicing. In mouse immune cells, B cells include all three exons at high levels (producing the full-length CD45RABC isoform), T cells predominantly skip exons A and C while retaining intermediate levels of exon B (producing primarily the CD45RB isoform), and macrophages exclude exons A, B and C almost completely (producing the shorter CD45RO isoform).
 
 ![Alternative splicing of Ptprc exons A, B and C in B cells, T cells and macrophages](cd45_splicing_diagram.svg "Alternative splicing of the same Ptprc pre-mRNA produces different CD45 isoforms in B cells, T cells and macrophages depending on which of the variable exons A, B and C are included.")
 
@@ -25,13 +25,15 @@ In eukaryotic genes, protein-coding segments (exons) are separated by non-coding
 
 AlphaGenome2 was queried across a one-million-base-pair window centered on the mouse *Ptprc* gene for three immune cell types: splenic B cells, splenic T cells and bone marrow macrophages.
 
-For each cell type and each variable exon (exons A, B and C), percent spliced in (PSI) was calculated from AlphaGenome2's predicted splice junction counts as:
+Exon inclusion is measured by **percent spliced in (PSI)**, the percentage of transcripts that include a given exon: 0% means the exon is always skipped and 100% means it is always included. For each cell type and each variable exon (exons A, B and C), PSI was calculated from AlphaGenome2's predicted splice junction counts as:
 
 $$
 \text{PSI} = \frac{(\text{left} + \text{right}) / 2}{(\text{left} + \text{right}) / 2 + \text{skip}} \times 100
 $$
 
 where \(\text{left}\) and \(\text{right}\) are the predicted junction counts flanking the exon and \(\text{skip}\) is the predicted junction count skipping the exon.
+
+![Splice junctions used to compute percent spliced in (PSI)](psi_diagram.svg "Percent spliced in (PSI) compares the average count of the two inclusion junctions flanking an exon (left and right) against the skipping junction that bypasses it (skip).")
 
 To evaluate accuracy, these predictions were compared against experimental splicing measurements from ENCODE mouse total RNA-seq datasets for the same three cell types (B cells, T cells and macrophages). In the experimental data, PSI is calculated using the same formula from observed sequencing reads that span the flanking and exon-skipping junctions.
 
