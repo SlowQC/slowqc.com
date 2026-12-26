@@ -6,56 +6,56 @@
   </style>
   <rect width="960" height="410" fill="#ffffff"/>
   <text x="36" y="103" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#000000">Pre-mRNA</text>
-  <line x1="250" y1="96.0" x2="816" y2="96.0" stroke="#000000" stroke-width="2.5"/>
-  <text x="230" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
-  <text x="836" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
-  <path d="M 372 65 L 372 58 L 694 58 L 694 65" fill="none" stroke="#000000" stroke-width="2.2"/>
-  <text x="533.0" y="48" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="800" fill="#000000" text-anchor="middle">Variable exons</text>
-  <text x="350.0" y="140" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#000000" text-anchor="middle">intron</text>
-  <rect x="250" y="74" width="78" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <text x="289.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">3</text>
-  <rect x="372" y="74" width="78" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
-  <text x="411.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">A</text>
-  <rect x="494" y="74" width="78" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
-  <text x="533.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">B</text>
-  <rect x="616" y="74" width="78" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
-  <text x="655.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">C</text>
-  <rect x="738" y="74" width="78" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <text x="777.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">7</text>
+  <line x1="246" y1="96.0" x2="844" y2="96.0" stroke="#000000" stroke-width="2.5"/>
+  <text x="226" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
+  <text x="864" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
+  <path d="M 384 65 L 384 58 L 706 58 L 706 65" fill="none" stroke="#000000" stroke-width="2.2"/>
+  <text x="545.0" y="48" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="800" fill="#000000" text-anchor="middle">Variable exons</text>
+  <text x="338.0" y="140" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#000000" text-anchor="middle">intron</text>
+  <rect x="246" y="74" width="46" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <text x="269.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">3</text>
+  <rect x="384" y="74" width="46" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+  <text x="407.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">A</text>
+  <rect x="522" y="74" width="46" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+  <text x="545.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">B</text>
+  <rect x="660" y="74" width="46" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+  <text x="683.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">C</text>
+  <rect x="798" y="74" width="46" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <text x="821.0" y="103.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">7</text>
   <line x1="36" y1="158" x2="924" y2="158" stroke="#000000" stroke-width="2.2" stroke-dasharray="6 6"/>
   <text x="36" y="220" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#000000">B cell</text>
-  <text x="230" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
-  <rect x="250" y="192" width="76" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <text x="288.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">3</text>
-  <rect x="326" y="192" width="76" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
-  <text x="364.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">A</text>
-  <rect x="402" y="192" width="76" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
-  <text x="440.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">B</text>
-  <rect x="478" y="192" width="76" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
-  <text x="516.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">C</text>
-  <rect x="554" y="192" width="76" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <text x="592.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">7</text>
-  <text x="650" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
-  <text x="686" y="210" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#000000">CD45RABC</text>
-  <text x="686" y="233" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#000000">Includes A, B and C</text>
+  <text x="226" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
+  <rect x="246" y="192" width="50" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <text x="271.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">3</text>
+  <rect x="296" y="192" width="50" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+  <text x="321.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">A</text>
+  <rect x="346" y="192" width="50" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+  <text x="371.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">B</text>
+  <rect x="396" y="192" width="50" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+  <text x="421.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">C</text>
+  <rect x="446" y="192" width="50" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <text x="471.0" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">7</text>
+  <text x="516" y="221.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
+  <text x="564" y="210" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#000000">CD45RABC</text>
+  <text x="564" y="233" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#000000">Includes A, B and C</text>
   <text x="36" y="294" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#000000">T cell</text>
-  <text x="230" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
-  <rect x="250" y="266" width="76" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <text x="288.0" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">3</text>
-  <rect x="326" y="266" width="76" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
-  <text x="364.0" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">B</text>
-  <rect x="402" y="266" width="76" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <text x="440.0" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">7</text>
-  <text x="498" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
-  <text x="686" y="284" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#000000">CD45RB</text>
-  <text x="686" y="307" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#000000">Mostly skips A and C</text>
+  <text x="226" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
+  <rect x="246" y="266" width="50" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <text x="271.0" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">3</text>
+  <rect x="296" y="266" width="50" height="44" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+  <text x="321.0" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">B</text>
+  <rect x="346" y="266" width="50" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <text x="371.0" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">7</text>
+  <text x="416" y="295.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
+  <text x="564" y="284" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#000000">CD45RB</text>
+  <text x="564" y="307" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#000000">Mostly skips A and C</text>
   <text x="36" y="368" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#000000">Macrophage</text>
-  <text x="230" y="369.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
-  <rect x="250" y="340" width="76" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <text x="288.0" y="369.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">3</text>
-  <rect x="326" y="340" width="76" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <text x="364.0" y="369.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">7</text>
-  <text x="422" y="369.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
-  <text x="686" y="358" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#000000">CD45RO</text>
-  <text x="686" y="381" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#000000">Skips A, B and C</text>
+  <text x="226" y="369.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
+  <rect x="246" y="340" width="50" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <text x="271.0" y="369.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">3</text>
+  <rect x="296" y="340" width="50" height="44" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+  <text x="321.0" y="369.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#000000" text-anchor="middle">7</text>
+  <text x="366" y="369.0" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#000000" text-anchor="middle">···</text>
+  <text x="564" y="358" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#000000">CD45RO</text>
+  <text x="564" y="381" font-family="Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#000000">Skips A, B and C</text>
 </svg>
