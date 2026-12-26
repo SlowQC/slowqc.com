@@ -31,9 +31,9 @@ $$
 \text{PSI} = \frac{(\text{left} + \text{right}) / 2}{(\text{left} + \text{right}) / 2 + \text{skip}} \times 100
 $$
 
-where \(\text{left}\) and \(\text{right}\) are the predicted junction counts flanking the exon and \(\text{skip}\) is the predicted junction count skipping the exon.
+where \(\text{left}\) and \(\text{right}\) are the sums of all predicted splice junctions entering and leaving the exon, and \(\text{skip}\) is the sum of all predicted junctions spanning across it.
 
-![Splice junctions used to compute percent spliced in (PSI)](psi_diagram.svg "Percent spliced in (PSI) compares the average count of the two inclusion junctions flanking an exon (left and right) against the skipping junction that bypasses it (skip).")
+![Splice junctions used to compute percent spliced in (PSI)](psi_diagram.svg "Percent spliced in (PSI) compares the average count of splice junctions entering and leaving an exon (left and right) against junctions that bypass it (skip).")
 
 To evaluate accuracy, these predictions were compared against experimental splicing measurements from ENCODE mouse total RNA-seq datasets for the same three cell types (B cells, T cells and macrophages). In the experimental data, PSI is calculated using the same formula from observed sequencing reads that span the flanking and exon-skipping junctions.
 
