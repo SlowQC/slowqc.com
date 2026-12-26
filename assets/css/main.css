@@ -462,7 +462,7 @@ pre.mermaid {
   h2 .copied { animation: none; }
 }
 
-.list-title { margin-bottom: 1.5rem; }
+.list-title { text-align: center; margin-bottom: 1.25rem; }
 
 /* Home page: the latest post's title links to its permanent page. */
 .post-header h1 a { text-decoration: none; }
