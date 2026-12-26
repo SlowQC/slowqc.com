@@ -5,7 +5,6 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
   bluesky = "slowqc.com"
-  tagline = "Testing the latest bioinformatics and computational methods, slowly."
 
 [menus]
   [[menus.main]]
