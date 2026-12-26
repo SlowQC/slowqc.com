@@ -374,6 +374,47 @@ pre {
   color: var(--ink);
 }
 
+.code-details {
+  margin: 2rem 0;
+  border: var(--rule) solid var(--ink);
+}
+.code-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+.code-details summary::-webkit-details-marker { display: none; }
+.code-details summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.code-details[open] summary::after { content: "−"; }
+.code-details summary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.code-details[open] summary {
+  border-bottom: var(--rule) solid var(--ink);
+}
+.code-details-body .code-wrap,
+.code-details-body pre {
+  margin: 0;
+  border: 0;
+}
+.code-details-body .copy-btn {
+  border-top: 0;
+  border-right: 0;
+}
+
 pre.mermaid {
   padding: 1.25rem;
   text-align: center;

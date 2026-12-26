@@ -11,11 +11,15 @@ answer: "No"
 
 Unlike the original AlphaGenome model, which predicted outputs across many tissues simultaneously, AlphaGenome2 is conditioned on a single biological state at a time. It was trained on more than 100 million single-cell profiles across 68 tissues and can be adapted to new single-cell RNA-seq datasets without retraining.
 
+![AlphaGenome2 inputs and predicted molecular readouts](alphagenome2_overview.svg "AlphaGenome2 takes a DNA sequence of up to one million base pairs together with a specified cell type or state and predicts molecular readouts including gene expression, chromatin accessibility, DNA methylation and RNA splicing.")
+
 ## What is CD45 alternative splicing?
 
-In eukaryotic genes, protein-coding segments (exons) are separated by non-coding sequences (introns). During RNA splicing, introns are removed from the initial RNA transcript and exons are joined together. Through alternative splicing, specific exons may be included or skipped, allowing a single gene to produce multiple protein isoforms.
+In eukaryotic genes, protein-coding segments (exons) are separated by non-coding sequences (introns). During RNA splicing, introns are removed from the initial RNA transcript (pre-mRNA) and exons are joined together. Through alternative splicing, specific exons may be included or skipped, allowing a single gene to produce multiple protein isoforms.
 
-**CD45** (encoded by *PTPRC* in humans and *Ptprc* in mice) is a transmembrane protein tyrosine phosphatase expressed on the surface of white blood cells, where it regulates antigen-receptor signaling. Near the 5' end of the gene, three variable exons (exons 4, 5 and 6, commonly called exons A, B and C) undergo cell-type- and state-dependent alternative splicing. In mouse immune cells, B cells include all three exons at high levels (producing the full-length CD45RABC isoform), T cells predominantly skip exons A and C while retaining intermediate levels of exon B, and macrophages exclude exons A, B and C almost completely (producing the shorter CD45RO isoform).
+**CD45** (encoded by *PTPRC* in humans and *Ptprc* in mice) is a transmembrane protein tyrosine phosphatase expressed on the surface of white blood cells, where it regulates antigen-receptor signaling. Near the 5' end of the gene, three variable exons (exons 4, 5 and 6, commonly called exons A, B and C) undergo cell-type- and state-dependent alternative splicing. In mouse immune cells, B cells include all three exons at high levels (producing the full-length CD45RABC isoform), T cells predominantly skip exons A and C while retaining intermediate levels of exon B (producing primarily the CD45RB isoform), and macrophages exclude exons A, B and C almost completely (producing the shorter CD45RO isoform).
+
+![Alternative splicing of Ptprc exons A, B and C in B cells, T cells and macrophages](cd45_splicing_diagram.svg "Alternative splicing of the same Ptprc pre-mRNA produces different CD45 isoforms in B cells, T cells and macrophages depending on which of the variable exons A, B and C are included.")
 
 ## How do we test AlphaGenome2's predictions?
 
@@ -27,10 +31,11 @@ $$
 \text{PSI} = \frac{(\text{left} + \text{right}) / 2}{(\text{left} + \text{right}) / 2 + \text{skip}} \times 100
 $$
 
-where \(\text{left}\) and \(\text{right}\) are the predicted junction counts flanking the exon and \(\text{skip}\) is the predicted junction count skipping the exon. Predicted PSI values were then compared against observed ENCODE mouse total RNA-seq PSI measurements for the same three cell types.
+where \(\text{left}\) and \(\text{right}\) are the predicted junction counts flanking the exon and \(\text{skip}\) is the predicted junction count skipping the exon.
 
-The Python script below queries AlphaGenome2 and computes the predicted PSI values:
+To evaluate accuracy, these predictions were compared against experimental splicing measurements from ENCODE mouse total RNA-seq datasets for the same three cell types (B cells, T cells and macrophages). In the experimental data, PSI is calculated using the same formula from observed sequencing reads that span the flanking and exon-skipping junctions.
 
+{{< details "Show Python code" >}}
 ```python
 import os
 from alphagenome.data import genome
@@ -84,6 +89,7 @@ for cell_type, condition in CONDITIONS.items():
         psi = 100 * inc / (inc + skip)
         print(f"{cell_type:10s}  Exon {exon}  PSI = {psi:5.1f}%")
 ```
+{{< /details >}}
 
 ## So, can AlphaGenome2 predict CD45 alternative splicing?
 
