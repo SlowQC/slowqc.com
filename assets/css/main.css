@@ -17,12 +17,15 @@
 /* Dark mode: follows the device setting, unless the reader picked a theme with the header snail
    (stored as data-theme="light" or "dark" on <html>). */
 :root[data-theme="dark"] { --ink: #fff; --paper: #000; color-scheme: dark; }
-/* Code and diagrams are drawn black-on-white; flip them with the page.
-   The spiral band is a picture too, so it flips as a whole. */
-:root[data-theme="dark"] pre, :root[data-theme="dark"] .stripes { filter: invert(1); }
+/* Code, monochrome SVGs and the spiral band are drawn black-on-white; flip them with the page. */
+:root[data-theme="dark"] pre,
+:root[data-theme="dark"] .stripes,
+:root[data-theme="dark"] .prose img[src$=".svg"] { filter: invert(1); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --ink: #fff; --paper: #000; color-scheme: dark; }
-  :root:not([data-theme="light"]) pre, :root:not([data-theme="light"]) .stripes { filter: invert(1); }
+  :root:not([data-theme="light"]) pre,
+  :root:not([data-theme="light"]) .stripes,
+  :root:not([data-theme="light"]) .prose img[src$=".svg"] { filter: invert(1); }
 }
 
 * { box-sizing: border-box; }

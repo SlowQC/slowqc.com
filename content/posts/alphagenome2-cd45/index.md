@@ -97,7 +97,7 @@ for cell_type, condition in CONDITIONS.items():
 
 No. Although AlphaGenome2 predicts modest directional shifts between cell types for some exons (such as higher exon A inclusion in B cells than in T cells or macrophages), it fails to reproduce the cell-type-specific splicing patterns observed in mouse immune cells.
 
-![Observed versus AlphaGenome2 predicted Ptprc exon A, B and C PSI in mouse B cells, T cells and macrophages](ptprc_psi_alphagenome2.svg "Observed (black) versus AlphaGenome2 predicted (white) percent spliced in (PSI) for mouse Ptprc exons A, B and C across B cells, T cells and macrophages.")
+![Observed versus AlphaGenome2 predicted Ptprc exon A, B and C PSI in mouse B cells, T cells and macrophages](ptprc_psi_alphagenome2.svg "Observed (filled) versus AlphaGenome2 predicted (outlined) percent spliced in (PSI) for mouse Ptprc exons A, B and C across B cells, T cells and macrophages.")
 
 | Cell type | Exon | Observed PSI (%) | AlphaGenome2 PSI (%) |
 | --- | --- | --- | --- |
