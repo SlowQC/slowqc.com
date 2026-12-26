@@ -1,0 +1,25 @@
+{{/* A full post: title, date, body and discussion. Shared by post pages and the home page. */}}
+<article>
+  <header class="post-header">
+    <h1>{{ if not (eq page .) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ if eq .Section "posts" }}
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+      {{ if .Draft }}<span class="draft-badge"><span>Draft</span></span>{{ end }}
+    </p>
+    {{ end }}
+    {{/* The short answer to the title's question, from "answer:" in the post's front matter. */}}
+  </header>
+
+  <div class="prose">
+    {{/* "answer:" in the front matter: "Short answer: …", then "Long answer:" heading the post's sections. */}}
+    {{ with .Params.answer }}
+    <div class="short-answer">
+      <span class="meta">Short answer</span>
+      <div class="short-answer-value">{{ . | markdownify }}</div>
+    </div>
+    <p class="long-answer"><strong>Long answer:</strong></p>
+    {{ end }}
+    {{ .Content }}
+  </div>
+</article>

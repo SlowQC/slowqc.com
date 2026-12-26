@@ -1,0 +1,37 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{ $desc := .Description }}
+{{ with .Params.answer }}{{ if not $desc }}{{ $desc = printf "Short answer: %s" (plainify .) }}{{ end }}{{ end }}
+{{ with $desc }}
+<meta name="description" content="{{ . }}">
+<meta property="og:description" content="{{ . }}">
+{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "images/snail.jpg" | relURL }}">
+
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:image" content="{{ "images/snail.jpg" | absURL }}">
+
+{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{ else }}
+<link rel="alternate" type="application/rss+xml" href="{{ "posts/index.xml" | absURL }}" title="{{ site.Title }}">
+{{ end }}
+
+{{/* Render the page body now so the math/diagram hooks can flag what this page needs. */}}
+{{ $shown := partial "shown-page.html" . }}
+{{ $noop := $shown.WordCount }}
+{{ if $shown.Store.Get "hasMath" }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
+{{ end }}
+
+{{/* Fonts are self-hosted from /fonts/ (no third-party requests). Preload the two used above the fold. */}}
+<link rel="preload" href="{{ "fonts/Barlow-800-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/Barlow-400-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
+{{ $css := slice (resources.Get "css/fonts.css") (resources.Get "css/main.css") | resources.Concat "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

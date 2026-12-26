@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+        <span class="logo" aria-hidden="true"></span>
+        <span>SlowQC</span>
+      </a>
+      <nav>
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </div>
+  </header>
+  <div class="stripes" aria-hidden="true" title="Click to pause or resume"></div>
+
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="bar"><div class="inner">
+      <div class="footer-brand">
+        <span class="footer-name">SlowQC</span>
+        {{ with site.Params.tagline }}<span class="footer-tagline">{{ . }}</span>{{ end }}
+      </div>
+      <nav class="footer-links">
+        <a href="https://bsky.app/profile/{{ site.Params.bluesky }}">@{{ site.Params.bluesky }}</a>
+        <a href="{{ "posts/index.xml" | relURL }}">RSS</a>
+      </nav>
+    </div></div>
+  </footer>
+
+  <script>
+    /* Tap or click the spinning band to pause or resume it (remembered across pages). */
+    const stripesKey = "slowqc-stripes-paused";
+    const stripes = document.querySelectorAll(".stripes");
+    try {
+      if (localStorage.getItem(stripesKey) === "1") {
+        stripes.forEach(b => b.classList.add("paused"));
+      }
+    } catch {}
+    stripes.forEach((band, _, all) =>
+      band.addEventListener("click", () => {
+        const pause = !band.classList.contains("paused");
+        all.forEach(b => b.classList.toggle("paused", pause));
+        try { localStorage.setItem(stripesKey, pause ? "1" : "0"); } catch {}
+      }));
+
+    /* On the home page, the logo/name scrolls back to the top instead of reloading. */
+    document.querySelector(".brand[aria-current]")?.addEventListener("click", e => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+
+    /* Clicking a heading's snail copies a link to that section and shows "Link copied". */
+    document.addEventListener("click", e => {
+      const a = e.target.closest("h2 .anchor");
+      if (!a) return;
+      if (a.pathname !== location.pathname) e.preventDefault();  /* home page: copy, don't leave */
+      navigator.clipboard?.writeText(a.href).then(() => {
+        const h = a.parentElement;
+        h.querySelector(".copied")?.remove();
+        const note = document.createElement("span");
+        note.className = "meta copied";
+        note.setAttribute("role", "status");
+        note.textContent = "Link copied";
+        h.append(note);
+        setTimeout(() => note.remove(), 1700);
+      });
+    });
+
+    /* Add a monochrome "Copy" button to every code block (excluding Mermaid diagrams). */
+    document.querySelectorAll(".prose pre:not(.mermaid)").forEach(pre => {
+      const wrap = document.createElement("div");
+      wrap.className = "code-wrap";
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.append(pre);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(pre.textContent).then(() => {
+          btn.textContent = "Copied";
+          clearTimeout(btn._t);
+          btn._t = setTimeout(() => { btn.textContent = "Copy"; }, 1700);
+        });
+      });
+      wrap.append(btn);
+    });
+  </script>
+
+  {{ if (partial "shown-page.html" .).Store.Get "hasMermaid" }}
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        fontFamily: "JetBrains Mono, monospace",
+        primaryColor: "#ffffff",
+        primaryTextColor: "#000000",
+        primaryBorderColor: "#000000",
+        lineColor: "#000000",
+        secondaryColor: "#ffffff",
+        tertiaryColor: "#ffffff"
+      }
+    });
+  </script>
+  {{ end }}
+</body>
+</html>

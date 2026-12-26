@@ -1,0 +1,417 @@
+/* SlowQC — op-art monochrome. Two inks only; dark mode swaps them. */
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --rule: 3px;
+  --bar: 68px;  /* shared height of the header bar and the spinning band */
+  /* Barlow (Jeremy Tribby): ExtraBold for titles, headings and labels; Regular for reading.
+     A monospace face only for code, so it lines up. */
+  --display: "Barlow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --weight: 800;
+  --snail: url("../images/snail-logo.png");
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #fff; --paper: #000; color-scheme: dark; }
+  /* Code and diagrams are drawn black-on-white; flip them with the page.
+     The spiral band is a picture too, so it flips as a whole. */
+  pre, .stripes { filter: invert(1); }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+/* Short pages: main grows to fill the window, so the footer always sits at the bottom. */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+main { flex: 1 0 auto; width: 100%; }
+
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ── Header: black bar, then a spinning slice of the home-page spiral ── */
+.site-header {
+  background: var(--ink);
+  color: var(--paper);
+}
+.site-header .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  min-height: var(--bar);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.stripes {
+  position: relative;
+  height: var(--bar);  /* includes its borders (border-box) */
+  overflow: hidden;
+  background: #fff;
+  border-top: var(--rule) solid #000;
+  border-bottom: var(--rule) solid #000;
+}
+/* A 100vw square of the spiral, centred on the band and rotating behind it. The band only
+   ever shows the square's inscribed circle, so no corner appears mid-turn. */
+.stripes::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100vw;
+  height: 100vw;
+  margin: -50vw 0 0 -50vw;
+  background: url("../images/spiral.svg") center / 100% 100% no-repeat;
+  animation: spin 10s linear infinite;
+  will-change: transform;
+}
+/* Clicking or tapping the band pauses/resumes it (script in baseof.html). */
+.stripes { cursor: pointer; }
+.stripes.paused::before { animation-play-state: paused; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+.logo {
+  width: 50px;
+  height: 35px;
+  background: currentColor;
+  -webkit-mask: url("../images/snail-logo.png") center / contain no-repeat;
+  mask: url("../images/snail-logo.png") center / contain no-repeat;
+  transition: transform 1.2s ease-out;
+}
+.brand:hover .logo { transform: translateX(6px); }  /* the snail inches forward */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.site-header nav { display: flex; gap: 1.5rem; }
+.site-header nav a {
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] { border-bottom-color: currentColor; }
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.inner,
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+main { padding-top: 3rem; padding-bottom: 4rem; }
+
+/* ── Type ────────────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: var(--weight);
+  line-height: 1.1;
+  letter-spacing: 0;  /* casing is left exactly as written: gene symbols depend on it */
+}
+h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0; overflow-wrap: anywhere; }
+h2 {
+  font-size: 1.25rem;
+  margin: 3rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+/* Hypnosnail heading marker: a link to the section (copies its address; script in baseof.html). */
+h2 .anchor {
+  flex: none;
+  width: 2.03em;  /* the snail drawing's 172:120 proportions */
+  height: 1.4em;
+  background: currentColor;
+  -webkit-mask: var(--snail) center / contain no-repeat;
+  mask: var(--snail) center / contain no-repeat;
+  transition: transform 1.2s ease-out;
+}
+h2 .anchor:hover { color: inherit; background: currentColor; }
+h2:hover .anchor { transform: translateX(6px); }  /* creeps forward on hover, like the header logo */
+h2 .copied { margin-left: 0.25rem; animation: fade 1.6s ease-in forwards; }
+@keyframes fade { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+h3 { font-size: 1.05rem; margin: 2.25rem 0 0.75rem; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+
+:focus-visible {
+  outline: var(--rule) solid var(--ink);
+  outline-offset: 3px;
+}
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.prose blockquote :focus-visible {
+  outline-color: var(--paper);
+}
+
+strong { font-weight: 700; }
+
+.meta {  /* small caps labels (dates, reading time); not ".label", which Mermaid uses */
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* End-of-article mark (and Markdown "---" section breaks): one centered hypnosnail. */
+hr, .divider {
+  border: 0;
+  height: 1.6rem;
+  margin: 3rem 0;
+  background: currentColor;
+  -webkit-mask: var(--snail) center / contain no-repeat;
+  mask: var(--snail) center / contain no-repeat;
+}
+
+/* ── Post header ─────────────────────────────────────────────────────── */
+/* Centered title over a full-column rule: symmetric, so the rule lines up with the column
+   (like the code blocks, quotes and figures below) without implying the title should too. */
+.post-header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: var(--rule) solid var(--ink);
+  text-align: center;
+}
+.post-header h1 { text-wrap: balance; }
+.post-header .meta { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; justify-content: center; }
+
+/* Short answer to the title's question */
+.short-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.25rem;
+  border: var(--rule) solid var(--ink);
+}
+.short-answer .meta {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.2rem 0.55rem;
+  flex: none;
+}
+.short-answer-value {
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+
+/* "Long answer:" sits close above the first section, so it reads as a label for all of them. */
+.long-answer { margin-bottom: 0; }
+.long-answer + h2 { margin-top: 1.25rem; }
+
+.draft-badge {
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--ink);
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 4px, var(--paper) 4px 8px);
+  color: var(--ink);
+  font-weight: var(--weight);
+}
+.draft-badge span { background: var(--paper); padding: 0 0.3rem; }
+
+/* ── Post list ───────────────────────────────────────────────────────── */
+.post-list { list-style: none; padding: 0; margin: 0; border-top: var(--rule) solid var(--ink); }
+.post-list li {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--ink);
+}
+.post-list a {
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  text-decoration: none;
+}
+.post-list .meta { display: block; margin-top: 0.5rem; }
+.post-list .answer-tag {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  padding: 0.05rem 0.4rem;
+  letter-spacing: 0.08em;
+}
+.post-list p { margin: 0.4rem 0 0; }
+
+/* ── Body content ────────────────────────────────────────────────────── */
+.prose img { display: block; max-width: 100%; height: auto; }
+.prose figure { margin: 2.5rem 0; border: var(--rule) solid var(--ink); }
+.prose figure img { width: 100%; }
+.prose figcaption {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 0.9rem;
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-top: var(--rule) solid var(--paper);  /* separates caption from a white image in dark mode */
+}
+
+.prose blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-style: italic;
+  font-weight: var(--weight);
+}
+.prose blockquote p { margin: 0; }
+.prose blockquote a:hover { background: var(--paper); color: var(--ink); }
+
+.prose ul { padding-left: 1.6rem; }
+.prose ol { padding-left: 1.6rem; }
+.prose ol li::marker { font-family: var(--display); font-weight: var(--weight); font-size: 0.9em; }
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border: var(--rule) solid var(--ink);
+  font-family: var(--body);
+  font-size: 0.95rem;
+}
+.prose th {
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.85rem;
+  font-family: var(--display);
+  font-weight: var(--weight);
+}
+.prose th, .prose td { padding: 0.55rem 0.9rem; text-align: left; border-bottom: 1px solid var(--ink); }
+@media (max-width: 44rem) {
+  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+code { font-family: var(--mono); font-size: 0.85em; }
+pre code { font-size: 1em; }  /* code blocks: 16px, matching inline code in 19px body text */
+:not(pre) > code { border: 1px solid var(--ink); padding: 0.05em 0.3em; }
+pre {
+  margin: 2rem 0;
+  padding: 1.1rem 1.25rem;
+  border: var(--rule) solid #000;
+  background: #fff !important;  /* drawn black-on-white, inverted as a whole in dark mode */
+  color: #000;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.code-wrap {
+  position: relative;
+  margin: 2rem 0;
+}
+.code-wrap pre {
+  margin: 0;
+  padding-top: 2.3rem;
+}
+.copy-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.25rem 0.65rem;
+  border: var(--rule) solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.copy-btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+pre.mermaid {
+  padding: 1.25rem;
+  text-align: center;
+  background: #fff;
+  font-family: var(--mono);
+}
+
+.katex { font-size: 1.05em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+/* The band's top border would just merge into the black header bar, so drop it. */
+.site-header + .stripes { border-top: 0; }
+.site-footer .bar { background: var(--ink); color: var(--paper); }
+.site-footer .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  font-family: var(--display);
+  font-weight: var(--weight);
+}
+.footer-brand { display: flex; flex-direction: column; gap: 0.2rem; }
+.footer-name { font-size: 1.1rem; letter-spacing: 0.02em; }
+.footer-tagline { font-family: var(--body); font-weight: 400; font-size: 0.9rem; line-height: 1.4; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.footer-links a:hover { background: none; color: inherit; border-bottom-color: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stripes::before { animation: none; }
+  .logo, h2 .anchor { transition: none; }
+  h2 .copied { animation: none; }
+}
+
+.list-title { margin-bottom: 1.5rem; }
+
+/* Home page: the latest post's title links to its permanent page. */
+.post-header h1 a { text-decoration: none; }
+.post-header h1 a:hover { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: var(--rule); }
+.earlier { margin-top: 4rem; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

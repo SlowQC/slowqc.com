@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1 class="list-title">{{ .Title }}</h1>
+{{ .Content }}
+{{ with .RegularPages }}
+  {{ partial "post-list.html" . }}
+{{ end }}
+{{ end }}

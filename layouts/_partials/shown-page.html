@@ -1,0 +1,7 @@
+{{/* The page whose body this page displays: on the home page, the latest post; elsewhere, the page itself.
+     Used so math/diagram support loads based on the content actually shown. */}}
+{{ $p := . }}
+{{ if .IsHome }}
+  {{ with first 1 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ $p = index . 0 }}{{ end }}
+{{ end }}
+{{ return $p }}

@@ -1,0 +1,9 @@
+<ul class="post-list">
+  {{ range .ByDate.Reverse }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>{{ if .Draft }} · Draft{{ end }}{{ with .Params.answer }} · <span class="answer-tag">{{ . | plainify }}</span>{{ end }}</span>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </li>
+  {{ end }}
+</ul>

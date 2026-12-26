@@ -1,0 +1,38 @@
+baseURL = "https://slowqc.com/"
+locale = "en-US"
+title = "SlowQC"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  bluesky = "slowqc.com"
+  tagline = "Testing the latest bioinformatics and computational methods, slowly."
+
+[menus]
+  [[menus.main]]
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 10
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 20
+
+[markup]
+  [markup.highlight]
+    noClasses = true
+    style = "bw"
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          # Display math: $$ ... $$ or \[ ... \]
+          block = [["\\[", "\\]"], ["$$", "$$"]]
+          # Inline math: \( ... \)  (single $ is left alone so prices like $5 still work)
+          inline = [["\\(", "\\)"]]
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]

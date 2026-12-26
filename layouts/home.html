@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{/* The home page shows the latest post in full, then the earlier ones. */}}
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<h1 class="visually-hidden">{{ site.Title }}</h1>
+{{ with first 1 $posts }}
+  {{ partial "post.html" (index . 0) }}
+{{ end }}
+{{ with after 1 $posts }}
+<section class="earlier">
+  <h2 id="earlier"><a class="anchor" href="{{ "/" | relURL }}#earlier" aria-label="Link to section: Earlier posts"></a>Earlier posts</h2>
+  {{ partial "post-list.html" . }}
+</section>
+{{ end }}
+{{ end }}

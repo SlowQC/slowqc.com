@@ -1,0 +1,13 @@
+# Hugo build output
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Sequoia's local cache; CI rebuilds it from the AT Protocol account
+.sequoia-state.json
+
+node_modules/
+.DS_Store
+
+# Local-only style test post; never published
+/content/posts/formatting-sample/

@@ -1,0 +1,80 @@
+name: Publish and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.170.0
+  SEQUOIA_VERSION: 0.5.8
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Hugo
+        run: |
+          wget -q -O "${{ runner.temp }}/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+
+      - name: Install Sequoia
+        run: npm install -g "sequoia-cli@${SEQUOIA_VERSION}"
+
+      # Writes each non-draft post to the AT Protocol account (and announces new ones on Bluesky).
+      # Skipped until sequoia.json exists and the app-password secrets are set, so the site can deploy first.
+      - name: Publish posts to the AT Protocol
+        env:
+          ATP_IDENTIFIER: ${{ secrets.ATP_IDENTIFIER }}
+          ATP_APP_PASSWORD: ${{ secrets.ATP_APP_PASSWORD }}
+        run: |
+          if [ ! -f sequoia.json ] || [ -z "$ATP_APP_PASSWORD" ]; then
+            echo "::notice::Sequoia not configured yet; skipping AT Protocol publishing."
+            exit 0
+          fi
+          sequoia publish
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build site
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      # Adds the <link rel="site.standard.document"> tags that let apps verify each post belongs to slowqc.com.
+      - name: Add AT Protocol verification links
+        run: |
+          if [ -f sequoia.json ] && [ -f .sequoia-state.json ]; then
+            sequoia inject
+          else
+            echo "::notice::No Sequoia state; skipping link injection."
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
